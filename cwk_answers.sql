@@ -27,7 +27,6 @@ SET SQL_SAFE_UPDATES = 0;
 -- ###  TASK 1   (10 marks)   Create the WaitingList table                  ###
 -- ################## INSERT YOUR TASK 1 CODE BELOW THIS LINE ############# >>>
 
--- Write your Task 1 answer here (you can overwrite this comment line)
 
 CREATE TABLE WaitingList (
     gardenerId SMALLINT UNSIGNED NOT NULL,
@@ -54,7 +53,6 @@ CREATE TABLE WaitingList (
 -- ###  TASK 2   (4 marks)   Add a concession column                        ###
 -- ################## INSERT YOUR TASK 2 CODE BELOW THIS LINE ############# >>>
 
--- Write your Task 2 answer here (you can overwrite this comment line)
 
 ALTER TABLE Gardener
 ADD COLUMN concession ENUM('none', 'senior', 'student')
@@ -64,7 +62,6 @@ NOT NULL DEFAULT 'none';
 -- ###  TASK 3   (5 marks)   Raise rents at sites with water                ###
 -- ################## INSERT YOUR TASK 3 CODE BELOW THIS LINE ############# >>>
 
--- Write your Task 3 answer here (you can overwrite this comment line)
 
 UPDATE Plot
 SET annualRentPence = ROUND(annualRentPence * 1.04)
@@ -78,7 +75,6 @@ WHERE siteId IN (
 -- ###  TASK 4   (5 marks)   Remove waiting-list entries no longer needed   ###
 -- ################## INSERT YOUR TASK 4 CODE BELOW THIS LINE ############# >>>
 
--- Write your Task 4 answer here (you can overwrite this comment line)
 
 
 DELETE FROM WaitingList
@@ -100,7 +96,6 @@ WHERE EXISTS (
 -- ###  TASK 5   (6 marks)   Available plots                                ###
 -- ################## INSERT YOUR TASK 5 CODE BELOW THIS LINE ############# >>>
 
--- Write your Task 5 answer here (you can overwrite this comment line)
 
 SELECT
     Site.siteName AS siteName,
@@ -116,7 +111,6 @@ ORDER BY Site.siteName, Plot.annualRentPence, Plot.plotCode;
 -- ###  TASK 6   (7 marks)   Gardeners with no phone number                 ###
 -- ################## INSERT YOUR TASK 6 CODE BELOW THIS LINE ############# >>>
 
--- Write your Task 6 answer here (you can overwrite this comment line)
 
 SELECT
     CONCAT(lastName, ', ', LEFT(firstName, 1), '.') AS gardener,
@@ -128,7 +122,6 @@ ORDER BY lastName, firstName;
 -- ###  TASK 7   (7 marks)   Busy sites                                     ###
 -- ################## INSERT YOUR TASK 7 CODE BELOW THIS LINE ############# >>>
 
--- Write your Task 7 answer here (you can overwrite this comment line)
 
 SELECT
     Site.siteName AS siteName,
@@ -146,7 +139,6 @@ HAVING COUNT(*) >= 3;
 -- ###  TASK 8   (7 marks)   Available plots per site                       ###
 -- ################## INSERT YOUR TASK 8 CODE BELOW THIS LINE ############# >>>
 
--- Write your Task 8 answer here (you can overwrite this comment line)
 
 
 SELECT
@@ -165,7 +157,6 @@ ORDER BY Site.siteName;
 -- ###  TASK 9   (7 marks)   Mentors                                        ###
 -- ################## INSERT YOUR TASK 9 CODE BELOW THIS LINE ############# >>>
 
--- Write your Task 9 answer here (you can overwrite this comment line)
 
 SELECT
     CONCAT(G.firstName, ' ', G.lastName) AS gardener,
@@ -181,7 +172,6 @@ ORDER BY G.lastName, G.firstName;
 -- ###  TASK 10   (7 marks)   Waiting, but never a tenant                   ###
 -- ################## INSERT YOUR TASK 10 CODE BELOW THIS LINE ############ >>>
 
--- Write your Task 10 answer here (you can overwrite this comment line)
 SELECT DISTINCT
     G.email AS email
 FROM Gardener G
@@ -197,7 +187,6 @@ WHERE NOT EXISTS (
 -- ###  TASK 11   (8 marks)   Large payments                                ###
 -- ################## INSERT YOUR TASK 11 CODE BELOW THIS LINE ############ >>>
 
--- Write your Task 11 answer here (you can overwrite this comment line)
 SELECT
     S.siteName AS siteName,
     P.plotCode AS plotCode,
@@ -218,7 +207,6 @@ ORDER BY Pay.amountPence DESC, Pay.paidOn, S.siteName, P.plotCode;
 -- ###  TASK 12   (9 marks)   Plots last graded poor                        ###
 -- ################## INSERT YOUR TASK 12 CODE BELOW THIS LINE ############ >>>
 
--- Write your Task 12 answer here (you can overwrite this comment line)
 SELECT
     S.siteName AS siteName,
     P.plotCode AS plotCode,
@@ -238,8 +226,6 @@ ORDER BY S.siteName, P.plotCode;
 -- <<< ######################## END OF TASK 12 CODE ###########################
 -- ###  TASK 13   (9 marks)   Waiting-list positions                        ###
 -- ################## INSERT YOUR TASK 13 CODE BELOW THIS LINE ############ >>>
-
--- Write your Task 13 answer here (you can overwrite this comment line)
 
 SELECT
     S.siteName AS siteName,
@@ -261,13 +247,10 @@ FROM WaitingList W
 JOIN Site S ON S.siteId = W.siteId
 JOIN Gardener G ON G.gardenerId = W.gardenerId
 ORDER BY S.siteName, queuePosition;
-/* Affected rows: 0  Found rows: 9  Warnings: 0  Duration for 1 query: 0.016 sec. */
 
 -- <<< ######################## END OF TASK 13 CODE ###########################
 -- ###  TASK 14   (9 marks)   Most volunteer hours                          ###
 -- ################## INSERT YOUR TASK 14 CODE BELOW THIS LINE ############ >>>
-
--- Write your Task 14 answer here (you can overwrite this comment line)
 
 SELECT
     S.siteName AS siteName,
@@ -278,8 +261,7 @@ SELECT
         END
     ) AS totalHours
 FROM Site S
--- We start with the Site table because we need to calculate a total for each site.
-LEFT JOIN WorkParty WP    -- This connects each site to its work parties.
+LEFT JOIN WorkParty WP    
     ON WP.siteId = S.siteId
     AND WP.eventDate >= DATE_SUB(CURDATE(), INTERVAL 1 YEAR)
     AND WP.eventDate <= CURDATE()
